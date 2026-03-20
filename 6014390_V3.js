@@ -47,27 +47,6 @@ function DibujarBresenham(x1, y1, x2, y2, size, ctx) {
 }
 
 
-function leerPuntos() {
-  return {
-    x1: parseInt(document.getElementById("x1").value), //Getelement es un método y el Id es como fue declaro desde el incio de mi matíz// 
-    y1: parseInt(document.getElementById("y1").value), //Parseint es el que me permite converitr cualquier número a entero// 
-    x2: parseInt(document.getElementById("x2").value),
-    y2: parseInt(document.getElementById("y2").value),
-    x3: parseInt(document.getElementById("x3").value),
-    y3: parseInt(document.getElementById("y3").value),
-    size: parseInt(document.getElementById("grosor").value)
-  };
-}
-
-function verificar() {
-  let l = leerPuntos();
-  if (Formantrangulo([l.x1, l.y1], [l.x2, l.y2], [l.x3, l.y3])) {
-    document.getElementById("resultado").innerText = "Sí forman un triángulo";
-  } else {
-    document.getElementById("resultado").innerText = " No forman un triángulo";
-  }
-}
-
 function drawLine(ctx, x1, y1, x2, y2, size, method) {
   if (method == 'DDA') {
     DibujarDDA(x1, y1, x2, y2, size, ctx)
