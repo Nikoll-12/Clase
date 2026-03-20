@@ -41,17 +41,11 @@ function DibujarBresenham(x1, y1, x2, y2, size, ctx) {
     let p2 = 2 * p; // evita multiplicar dos veces en cada comparación
 
     // Si p2 > -dy → el error en X superó el umbral → avanzar en X
-    if (p2 > -dy) {
-      p -= dy;
-      x += sx;
-    }
-    // Si p2 < dx → el error en Y superó el umbral → avanzar en Y
-    if (p2 < dx) {
-      p += dx;
-      y += sy;
-    }
+     if (p2 > -dy) { p -= dy; x += sx; }
+    if (p2 < dx)  { p += dx; y += sy; }
   }
 }
+
 
 function leerPuntos() {
   return {
