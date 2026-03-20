@@ -1,37 +1,4 @@
 //Forman o no forman un triangulo// 
-//Método de las pendientes// 
-function Formantrangulo(p1, p2, p3) {
-  let x1 = p1[0]
-  let y1 = p1[1]
-
-  let x2 = p2[0]
-  let y2 = p2[1]
-
-  let x3 = p3[0]
-  let y3 = p3[1]
-  //Verificar la división en 0// 
-  //Verificar que no sean lineas colineales entre sí// 
-  if (x1 == x2) {
-    if (x3 == x1) {
-      return false;
-    } else {
-      return true; //Ya que no son colineales// 
-    } //Ya que son colineales// 
-  } else {
-    let m1 = (y2 - y1) / (x2 - x1)
-    if (x3 - x1 == 0) { //Otro caso de divisón en cero// 
-      return true;
-    } //Ya que no son colineales// 
-    else {
-      let m2 = (y3 - y1) / (x3 - x1) //Verificar la siguiente pendiente//
-      if (Math.abs(m1 - m2) < 0.0001) {
-        return false;
-      } else {
-        return true;
-      }
-    }
-  }
-}
 
 function drawPoint(ctx, x, y, size) {
   ctx.fillRect(x - size / 2, y - size / 2, size, size);
