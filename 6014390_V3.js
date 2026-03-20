@@ -45,8 +45,6 @@ function DibujarBresenham(x1, y1, x2, y2, size, ctx) {
     if (p2 < dx)  { p += dx; y += sy; }
   }
 }
-
-
 function drawLine(ctx, x1, y1, x2, y2, size, method) {
   if (method == 'DDA') {
     DibujarDDA(x1, y1, x2, y2, size, ctx)
@@ -55,6 +53,14 @@ function drawLine(ctx, x1, y1, x2, y2, size, method) {
     DibujarBresenham(x1, y1, x2, y2, size, ctx)
   }
 }
+ 
+function Formantrangulo(p1, p2, p3) {
+  let [x1, y1] = p1;
+  let [x2, y2] = p2;
+  let [x3, y3] = p3;
+    let area = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1);
+  return area !== 0;
+} 
 // Convierte coordenadas cartesianas a coordenadas del canvas
 function cartesianasACanvas(cx, cy, origen) {
   return {
